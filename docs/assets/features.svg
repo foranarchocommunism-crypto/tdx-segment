@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 386" role="img"><title>特征序列的两种情况</title><desc>左图 A B 有重叠，右图 A B 有缺口。数字只说明区间。</desc><rect width="1080" height="386" rx="14" fill="#101c2b"/><g font-family="Microsoft YaHei, sans-serif" fill="#eff5fa" font-size="20">
+<path d="M540 30 L540 350" stroke="#42576b" stroke-width="1"/>
+<text x="32" y="44" fill="#e1ebf4" font-size="24" text-anchor="start">第一种    /    有重叠</text>
+<rect x="74" y="178" width="240" height="22" fill="#26594e" opacity="0.9"/>
+<path d="M105 288 L105 178" stroke="#80ded8" stroke-width="11"/>
+<text x="121" y="185" fill="#e1ebf4" font-size="20" text-anchor="start">10</text>
+<text x="121" y="295" fill="#e1ebf4" font-size="20" text-anchor="start">5</text>
+<text x="105" y="327" fill="#f8fafc" font-size="21" text-anchor="middle">A</text>
+<path d="M254 200 L254 90" stroke="#ffdc73" stroke-width="11"/>
+<text x="270" y="97" fill="#e1ebf4" font-size="20" text-anchor="start">14</text>
+<text x="270" y="207" fill="#e1ebf4" font-size="20" text-anchor="start">9</text>
+<text x="254" y="327" fill="#f8fafc" font-size="21" text-anchor="middle">B</text>
+<path d="M403 266 L403 134" stroke="#80ded8" stroke-width="11"/>
+<text x="419" y="141" fill="#e1ebf4" font-size="20" text-anchor="start">12</text>
+<text x="419" y="273" fill="#e1ebf4" font-size="20" text-anchor="start">6</text>
+<text x="403" y="327" fill="#f8fafc" font-size="21" text-anchor="middle">C</text>
+<text x="266" y="370" fill="#98dacf" font-size="20" text-anchor="middle">9 到 10 重叠，继续检查破坏</text>
+<text x="572" y="44" fill="#e1ebf4" font-size="24" text-anchor="start">第二种    /    有缺口</text>
+<rect x="614" y="200" width="240" height="22" fill="#26594e" opacity="0.9"/>
+<path d="M645 288 L645 222" stroke="#80ded8" stroke-width="11"/>
+<text x="661" y="229" fill="#e1ebf4" font-size="20" text-anchor="start">8</text>
+<text x="661" y="295" fill="#e1ebf4" font-size="20" text-anchor="start">5</text>
+<text x="645" y="327" fill="#f8fafc" font-size="21" text-anchor="middle">A</text>
+<path d="M794 200 L794 90" stroke="#ffdc73" stroke-width="11"/>
+<text x="810" y="97" fill="#e1ebf4" font-size="20" text-anchor="start">14</text>
+<text x="810" y="207" fill="#e1ebf4" font-size="20" text-anchor="start">9</text>
+<text x="794" y="327" fill="#f8fafc" font-size="21" text-anchor="middle">B</text>
+<path d="M943 266 L943 134" stroke="#80ded8" stroke-width="11"/>
+<text x="959" y="141" fill="#e1ebf4" font-size="20" text-anchor="start">12</text>
+<text x="959" y="273" fill="#e1ebf4" font-size="20" text-anchor="start">6</text>
+<text x="943" y="327" fill="#f8fafc" font-size="21" text-anchor="middle">C</text>
+<text x="806" y="370" fill="#98dacf" font-size="20" text-anchor="middle">8 到 9 有缺口，要再看反向证据</text>
+</g></svg>

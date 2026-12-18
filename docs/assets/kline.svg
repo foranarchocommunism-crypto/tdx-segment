@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 386" role="img"><title>上证指数日线局部</title><desc>通达信本地日线，2026年1月14日为中央最高点。</desc><rect width="1080" height="386" rx="14" fill="#101c2b"/><g font-family="Microsoft YaHei, sans-serif" fill="#eff5fa" font-size="20">
+<text x="32" y="40" fill="#e1ebf4" font-size="24" text-anchor="start">上证指数    /    2026 年 1 月    /    日线</text>
+<text x="1045" y="40" fill="#80e6dc" font-size="20" text-anchor="end">两根相邻 K 线有包含关系</text>
+<rect x="430" y="74" width="170" height="235" rx="10" fill="#254049"/>
+<path d="M114 242.4 L114 287.4" stroke="#ff655f" stroke-width="2"/>
+<rect x="99" y="262.4" width="30" height="2.9" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="114" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">07日</text>
+<path d="M200 249.9 L200 291.0" stroke="#ff655f" stroke-width="2"/>
+<rect x="185" y="266.6" width="30" height="8.1" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="200" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">08日</text>
+<path d="M286 207.2 L286 265.7" stroke="#ff655f" stroke-width="2"/>
+<rect x="271" y="209.2" width="30" height="51.6" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="286" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">09日</text>
+<path d="M372 135.6 L372 210.0" stroke="#ff655f" stroke-width="2"/>
+<rect x="357" y="140.3" width="30" height="46.6" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="372" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">12日</text>
+<path d="M458 118.1 L458 200.2" stroke="#62dedb" stroke-width="2"/>
+<rect x="443" y="133.5" width="30" height="47.5" stroke="#62dedb" stroke-width="2" fill="#62dedb"/>
+<text x="458" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">13日</text>
+<path d="M544 101.0 L544 235.0" stroke="#62dedb" stroke-width="2"/>
+<rect x="529" y="181.2" width="30" height="19.3" stroke="#62dedb" stroke-width="2" fill="#62dedb"/>
+<text x="544" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">14日</text>
+<path d="M630 189.7 L630 245.4" stroke="#ff655f" stroke-width="2"/>
+<rect x="615" y="221.2" width="30" height="9.8" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="630" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">15日</text>
+<path d="M716 178.8 L716 253.1" stroke="#62dedb" stroke-width="2"/>
+<rect x="701" y="199.0" width="30" height="38.6" stroke="#62dedb" stroke-width="2" fill="#62dedb"/>
+<text x="716" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">16日</text>
+<path d="M802 199.8 L802 255.8" stroke="#ff655f" stroke-width="2"/>
+<rect x="787" y="219.0" width="30" height="35.8" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="802" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">19日</text>
+<path d="M888 196.1 L888 270.8" stroke="#62dedb" stroke-width="2"/>
+<rect x="873" y="215.4" width="30" height="4.2" stroke="#62dedb" stroke-width="2" fill="#62dedb"/>
+<text x="888" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">20日</text>
+<path d="M974 185.3 L974 235.1" stroke="#ff655f" stroke-width="2"/>
+<rect x="959" y="214.5" width="30" height="20.6" stroke="#ff655f" stroke-width="2" fill="#101c2b"/>
+<text x="974" y="335" fill="#d0dce5" font-size="18" text-anchor="middle">21日</text>
+<text x="544" y="89" fill="#ffdc73" font-size="21" text-anchor="middle">4190.87</text>
+<text x="280" y="371" fill="#9eb5c9" font-size="19" text-anchor="middle">左侧 5 根</text>
+<text x="544" y="371" fill="#ffdc73" font-size="20" text-anchor="middle">候选顶</text>
+<text x="797" y="371" fill="#9eb5c9" font-size="19" text-anchor="middle">右侧 5 根</text>
+</g></svg>
