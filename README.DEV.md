@@ -1,6 +1,6 @@
 # TDXSegment 开发说明
 
-[使用说明](README.md) · [算法图解](docs/algorithm/guide.md) · [验证与性能](docs/release/validation.md) · [接口协议](docs/development/interface.md) · [架构](docs/development/architecture.md) · [打包](docs/development/build.md)
+[使用说明](docs/user/usage.md) · [算法图解](docs/algorithm/guide.md) · [验证与性能](docs/release/validation.md) · [接口协议](docs/development/interface.md) · [架构](docs/development/architecture.md) · [打包](docs/development/build.md)
 
 Windows C++17，MSVC 静态运行库，兼容通达信 RegisterTdxFunc。正式公式保留原笔表达式，线段输入为逐 K 线的笔端点、高价和低价。事件数组由 DLL 一次写回，公式分别绘制笔与已确认段。
 

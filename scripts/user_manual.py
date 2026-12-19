@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import posixpath
 import re
 
 
@@ -20,8 +21,8 @@ def inline(text: str) -> str:
     return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
 
 
-def render_manual(markdown: str) -> str:
-    """Only support syntax used by README; stop on unsupported fenced code."""
+def render_body(markdown: str, *, allow_equations: bool = False) -> str:
+    """Render the Markdown subset used in the bundled manuals."""
     output: list[str] = []
     paragraph: list[str] = []
     in_list = False
@@ -33,10 +34,16 @@ def render_manual(markdown: str) -> str:
             output.append("<p>" + inline(" ".join(paragraph)) + "</p>")
             paragraph.clear()
 
+    equations: list[str] | None = None
     for raw in markdown.splitlines():
         line = raw.strip()
-        if line.startswith("```"):
-            raise ValueError("The user manual does not support fenced developer commands")
+        if equations is not None:
+            if line == "```":
+                output.append("<pre>" + html.escape("\n".join(equations)) + "</pre>")
+                equations = None
+            else:
+                equations.append(raw)
+            continue
         numbered = re.match(r"^\d+\. (.+)$", line)
         if in_numbered and not numbered:
             output.append("</ol>")
@@ -47,7 +54,12 @@ def render_manual(markdown: str) -> str:
         if in_table and not line.startswith("|"):
             output.append("</tbody></table></div>")
             in_table = False
-        if not line:
+        if line.startswith("```"):
+            if not allow_equations or line != "```text":
+                raise ValueError("Unsupported fence in the offline manual")
+            flush()
+            equations = []
+        elif not line:
             flush()
         elif re.match(r"</?(div|details|summary)\b", line):
             flush()
@@ -91,10 +103,15 @@ def render_manual(markdown: str) -> str:
         output.append("</tbody></table></div>")
     if in_numbered:
         output.append("</ol>")
-    body = "\n".join(output)
+    if equations is not None:
+        raise ValueError("Unclosed equation block")
+    return "\n".join(output)
+
+
+def render_page(body: str, title: str) -> str:
     return """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>缠论线段自动划分 · 使用说明</title>
+<title>""" + html.escape(title) + """</title>
 <style>
 :root{color-scheme:light;--ink:#233249;--muted:#62738a;--accent:#247565}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#edf2f7;color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC",sans-serif}
@@ -104,10 +121,61 @@ p{margin:15px 0}a{color:var(--accent);text-decoration:none}a:hover{text-decorati
 code{font:0.9em Consolas,monospace;background:#eef3f7;border-radius:5px;padding:3px 6px;overflow-wrap:anywhere}strong{font-weight:650}
 .badge{display:inline-block;padding:2px 12px;margin:0 4px;border:1px solid #cfe5dd;border-radius:20px;background:#f0f8f4;color:#316f60;font-size:13px}
 .table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}th{text-align:left;background:#f0f5f8}th,td{padding:12px 16px;border:1px solid #dfe6ee}
+nav{display:flex;gap:12px 22px;flex-wrap:wrap;padding:15px 0;border-block:1px solid #dfe6ee}
+pre{font:0.9em/1.8 Consolas,"Microsoft YaHei",monospace;background:#f0f5f8;border-left:3px solid #31746b;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere}
+section[id]{scroll-margin-top:20px}td{vertical-align:top}
 details{margin:24px 0;border:1px solid #dfe6ee;border-radius:12px;padding:14px 20px}summary{cursor:pointer;color:#36566a}li{margin:10px 0}hr{border:0;border-top:1px solid #dfe6ee;margin-top:34px}
 @media(max-width:700px){main{margin:0;border:0;border-radius:0;padding:26px 20px}h1{font-size:28px}h2{font-size:23px}th,td{padding:10px}body{font-size:15px}}
 @media print{body{background:white}main{margin:0;border:0;box-shadow:none;padding:0}details{break-inside:avoid}h2,h3{break-after:avoid}}
 </style></head><body><main>""" + body + "</main></body></html>\n"
+
+def render_manual(markdown: str) -> str:
+    return render_page(render_body(markdown), "缠论线段自动划分 · 使用说明")
+
+
+def render_algorithm(guide: str) -> str:
+    heading, _, rest = guide.partition("\n")
+    intro, formal_heading, body = rest.partition("\n## 上篇 离散数学定义\n")
+    formal, readable_heading, readable = body.partition("\n## 下篇 文字说明\n")
+    if not heading.startswith("# ") or not formal_heading or not readable_heading:
+        raise ValueError("The algorithm guide requires formal and readable sections")
+    def section_links(text: str) -> str:
+        return text.replace("](#上篇-离散数学定义)", "](#definitions)").replace(
+            "](#下篇-文字说明)", "](#reading)"
+        )
+
+    body = "<h1>" + inline(heading[2:]) + "</h1>" + """
+<nav aria-label="章节">
+<a href="#definitions">上篇 · 离散数学定义</a>
+<a href="#reading">下篇 · 文字说明</a>
+</nav>
+""" + render_body(section_links(intro)) + """
+<section id="definitions"><h2>上篇 · 离散数学定义</h2>
+""" + render_body(section_links(formal), allow_equations=True) + """
+</section>
+<section id="reading"><h2>下篇 · 文字说明</h2>
+""" + render_body(section_links(readable)) + """
+</section>
+"""
+    return render_page(body, "笔与线段的划分规则 · v1.0.0")
+
+
+def algorithm_for_package(guide: str, website: str) -> str:
+    """Resolve doc-relative references for a manual at the ZIP root."""
+    def resolve(match: re.Match[str]) -> str:
+        target = match[1]
+        if target.startswith(("#", "https://", "http://")):
+            return match[0]
+        path = posixpath.normpath(posixpath.join("docs/algorithm", target))
+        if path == "docs/user/usage.md":
+            return "](使用说明.html)"
+        if path.startswith("docs/assets/"):
+            return "](" + path + ")"
+        return "](" + website + path + ")"
+
+    pattern = r"\]\(([^\s)]+)\)"
+    return render_algorithm(re.sub(pattern, resolve, guide))
+
 
 def with_slot_picker(page: str, formula: str) -> str:
     """Generate a local, read-only copy of the actual packaged formula."""

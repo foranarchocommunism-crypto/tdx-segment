@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 222" width="1080" height="222" role="img" aria-labelledby="title desc">
+  <title id="title">缠论线段自动划分</title>
+  <desc id="desc">Windows 版通达信主图指标。细白线画笔，粗黄线画已确认的线段。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#0b1828"/><stop offset=".68" stop-color="#112638"/><stop offset="1" stop-color="#0c1e2e"/>
+    </linearGradient>
+    <linearGradient id="rise" x2="0" y2="1">
+      <stop stop-color="#ffcf60" stop-opacity=".16"/><stop offset="1" stop-color="#ffcf60" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="36" patternUnits="userSpaceOnUse"><path d="M50 0H0V36" fill="none" stroke="#78a5b4" opacity=".2"/></pattern>
+  </defs>
+  <rect width="1080" height="222" rx="20" fill="url(#bg)"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+    <g fill="#8de3ca" font-size="18" font-weight="600">
+      <path d="M47 37h8v8h-8zm10 0h8v8h-8zm-10 10h8v8h-8zm10 0h8v8h-8z"/>
+      <text x="78" y="53">通达信主图指标</text>
+      <text x="226" y="53" fill="#9cb5c6" font-weight="400">/　Windows</text>
+    </g>
+    <text x="43" y="123" fill="#fafcff" font-size="52" font-weight="700" letter-spacing="2">缠论线段自动划分</text>
+    <text x="46" y="175" font-size="23" fill="#c2d3df">在原来的 K 线图上，自动画笔和线段。</text>
+    <rect x="523" y="24" width="522" height="158" fill="url(#grid)"/>
+    <path fill="url(#rise)" d="M536 156L742 33 933 141V182H536Z"/>
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M536 156L607 75 672 113 742 33 815 117 872 73 933 141 990 70 1032 103" stroke="#f1f7fc" stroke-width="2.6"/>
+      <path d="M536 156L742 33 933 141" stroke="#ffcf58" stroke-width="5.5"/>
+    </g>
+    <g fill="#ffcf58" stroke="#142739" stroke-width="2">
+      <circle cx="536" cy="156" r="7"/><circle cx="742" cy="33" r="7"/><circle cx="933" cy="141" r="7"/>
+    </g>
+    <g font-size="17" fill="#d5e3ec">
+      <path d="M652 192h32" stroke="white" stroke-width="2.5"/><text x="696" y="198">笔</text>
+      <path d="M751 192h32" stroke="#ffcf58" stroke-width="5"/><text x="795" y="198">已确认的线段</text>
+    </g>
+  </g>
+</svg>

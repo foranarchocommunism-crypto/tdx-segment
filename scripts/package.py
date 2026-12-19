@@ -11,12 +11,13 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from user_manual import render_manual, with_slot_picker
+from user_manual import algorithm_for_package, render_manual, with_slot_picker
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHOR_NAME = "Sixun Huang"
 USER_ASSETS = ("manager.jpg", "empty.jpg", "success.jpg", "formal-editor.jpg", "passed.jpg",
                "keyboard.jpg", "daily.jpg", "minute.jpg", "probe.jpg", "stroke.jpg",
+               "5min-replace.jpg",
                "features.svg", "kline.svg", "install-01.svg")
 
 
@@ -146,20 +147,17 @@ def main() -> None:
                 archive.writestr("公式/" + posixpath.basename(name), blob)
             bits = "32" if arch == "x86" else "64"
             website = f"https://github.com/foranarchocommunism-crypto/tdx-segment/blob/{packaging_commit}/"
-            user_readme = current_files["README.md"].decode("utf-8")
+            user_readme = current_files["docs/user/usage.md"].decode("utf-8")
+            user_readme = user_readme.replace("](../../", "](").replace("](../", "](docs/")
             for dest in ("README.DEV.md", "docs/release/validation.md"):
                 user_readme = user_readme.replace(f"]({dest})", f"]({website}{dest})")
             user_readme = user_readme.replace("](docs/algorithm/guide.md)", "](算法原理.html)")
             user_readme = f"**{tag}　·　适用于 {bits} 位通达信　·　已解压，请从第二步开始。**\n\n" + user_readme
             guide = current_files["docs/algorithm/guide.md"].decode("utf-8")
-            guide = guide.replace("](../assets/", "](docs/assets/").replace("](../../README.md)", "](使用说明.html)")
-            for dest in ("../release/validation.md", "left-a-scope.md", "recovery.md"):
-                doc = posixpath.normpath("docs/algorithm/" + dest)
-                guide = guide.replace(f"]({dest})", f"]({website}{doc})")
             formal = next(blob.decode("utf-8") for name, blob in formulas.items() if "/02_" in name)
             archive.writestr("README.md", user_readme)
             archive.writestr("使用说明.html", with_slot_picker(render_manual(user_readme), formal))
-            archive.writestr("算法原理.html", render_manual(guide).replace("自动划分 · 使用说明", "自动划分 · 算法原理"))
+            archive.writestr("算法原理.html", algorithm_for_package(guide, website))
         # Keep user documentation navigable after extraction; developer files
         # stay in the source archive and release-page attachments.
         with zipfile.ZipFile(package) as archive:

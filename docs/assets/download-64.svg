@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="48" viewBox="0 0 206 48" role="img" aria-label="下载 64 位通达信版">
+  <rect x=".5" y=".5" width="205" height="47" rx="9" fill="#1d3954" stroke="#85bdbb" stroke-opacity=".48"/>
+  <path d="M28 13v15m-6-6 6 6 6-6m-15 6v5h18v-5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="119" y="30" text-anchor="middle" fill="#ffffff" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-weight="600" font-size="16">下载 64 位通达信版</text>
+</svg>

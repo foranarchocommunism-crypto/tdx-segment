@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = {"CMakeLists.txt", "VERSION", "LICENSE", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", ".gitignore", ".gitattributes", "docs/assets/overview.svg"}
 ROOT_FILES.update({"README.DEV.md", "tests/fixtures/legacy_pen_formula.txt"})
 ROOT_FILES.update("docs/assets/" + name for name in (
+    "5min-overlay.jpg", "5min-replace.jpg",
+    "hero.svg", "download-32.svg", "download-64.svg",
 
     "manager.jpg", "empty.jpg", "success.jpg", "formal-editor.jpg", "passed.jpg", "keyboard.jpg",
     "daily.jpg", "minute.jpg", "probe.jpg", "stroke.jpg", "kline.svg", "features.svg", "install-01.svg"))

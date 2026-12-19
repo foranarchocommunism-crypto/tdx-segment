@@ -22,4 +22,4 @@
 
 只计函数 1 调用，未计入公式算笔、行情加载、绘图和首次加载 DLL。测试工具见 [benchmark_dll.cpp](../../tests/benchmark_dll.cpp)。[发布页](https://github.com/foranarchocommunism-crypto/tdx-segment/releases/tag/v1.0.0)附验证摘要、逐轮数据与文件校验值。
 
-[用户教程](../../README.md)　·　[架构与缓存](../development/architecture.md)
+[用户教程](../user/usage.md)　·　[架构与缓存](../development/architecture.md)
